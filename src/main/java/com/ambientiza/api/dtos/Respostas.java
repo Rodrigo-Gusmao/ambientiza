@@ -1,9 +1,12 @@
 package com.ambientiza.api.dtos;
 
+import com.ambientiza.api.dtos.Requisicoes.QuizRequest;
+import com.ambientiza.api.dtos.Requisicoes.TarefaRequest;
 import com.ambientiza.api.enums.NivelDificuldade;
 import com.ambientiza.api.enums.Papel;
 import com.ambientiza.api.enums.Temas;
 import com.ambientiza.api.enums.Tipo;
+import com.ambientiza.api.enums.TipoConteudo;
 import com.ambientiza.api.models.*;
 
 import java.time.LocalDate;
@@ -26,10 +29,12 @@ public final class Respostas {
     public record EstatisticasResponse(long tarefasFeitas, long quizzesFeitos) {}
 
     public record TarefaResponse(Long idTarefa, String titulo, String descricao, Integer pontosRecompensa, Tipo tipo,
-                                 boolean concluida) {
+                                 String link, TipoConteudo tipoConteudo, Integer tempoMinimoSegundos,
+                                 boolean permiteIncorporar, boolean concluida) {
         public static TarefaResponse de(Tarefas t, boolean concluida) {
             return new TarefaResponse(t.getIdTarefa(), t.getTitulo(), t.getDescricao(), t.getPontosRecompensa(),
-                    t.getTipo(), concluida);
+                    t.getTipo(), t.getLink(), t.getTipoConteudo(), t.getTempoMinimoSegundos(),
+                    Boolean.TRUE.equals(t.getPermiteIncorporar()), concluida);
         }
     }
 
@@ -86,4 +91,11 @@ public final class Respostas {
     public record FinalizarQuizResponse(TentativaResponse tentativa, UsuarioResponse usuario) {}
 
     public record ErroResponse(String message) {}
+
+    // Rascunhos do gerador com IA: o admin revisa antes de salvar pelos endpoints normais.
+    public record FonteResponse(String titulo, String url, String site) {}
+
+    public record QuizGeradoResponse(QuizRequest quiz, List<FonteResponse> fontes, String aviso) {}
+
+    public record TarefasGeradasResponse(List<TarefaRequest> tarefas, List<FonteResponse> fontes, String aviso) {}
 }

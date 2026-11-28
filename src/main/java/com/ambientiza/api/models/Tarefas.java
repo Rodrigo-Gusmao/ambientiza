@@ -1,6 +1,7 @@
 package com.ambientiza.api.models;
 
 import com.ambientiza.api.enums.Tipo;
+import com.ambientiza.api.enums.TipoConteudo;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -18,6 +19,14 @@ public class Tarefas {
     private Integer pontosRecompensa;
     @NotNull @Enumerated(EnumType.STRING)
     private Tipo tipo;
+    // Opcionais: missão de conteúdo (artigo ou vídeo do YouTube) com tempo mínimo de leitura/vídeo
+    @Column(length = 500)
+    private String link;
+    @Enumerated(EnumType.STRING)
+    private TipoConteudo tipoConteudo;
+    private Integer tempoMinimoSegundos;
+    // Artigo: o site deixa abrir dentro do app (iframe)? null = ainda não verificado
+    private Boolean permiteIncorporar;
 
     public Tarefas() {}
 
@@ -59,5 +68,37 @@ public class Tarefas {
 
     public void setTipo(Tipo tipo) {
         this.tipo = tipo;
+    }
+
+    public String getLink() {
+        return link;
+    }
+
+    public void setLink(String link) {
+        this.link = link;
+    }
+
+    public TipoConteudo getTipoConteudo() {
+        return tipoConteudo;
+    }
+
+    public void setTipoConteudo(TipoConteudo tipoConteudo) {
+        this.tipoConteudo = tipoConteudo;
+    }
+
+    public Integer getTempoMinimoSegundos() {
+        return tempoMinimoSegundos;
+    }
+
+    public void setTempoMinimoSegundos(Integer tempoMinimoSegundos) {
+        this.tempoMinimoSegundos = tempoMinimoSegundos;
+    }
+
+    public Boolean getPermiteIncorporar() {
+        return permiteIncorporar;
+    }
+
+    public void setPermiteIncorporar(Boolean permiteIncorporar) {
+        this.permiteIncorporar = permiteIncorporar;
     }
 }
