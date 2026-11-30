@@ -5,6 +5,7 @@ import com.ambientiza.api.enums.NivelDificuldade;
 import com.ambientiza.api.enums.Papel;
 import com.ambientiza.api.enums.Temas;
 import com.ambientiza.api.enums.Tipo;
+import com.ambientiza.api.enums.TipoConteudo;
 import com.ambientiza.api.models.Usuarios;
 import com.ambientiza.api.repositories.TarefasRepository;
 import com.ambientiza.api.repositories.UsuarioRepository;
@@ -65,9 +66,14 @@ public class DadosIniciais implements CommandLineRunner {
     }
 
     private void criarDadosDemo() {
-        tarefaService.salvar(null, new TarefaRequest("Separar o lixo reciclável", "Separe plástico, papel, metal e vidro.", 20, Tipo.DIARIO));
         tarefaService.salvar(null, new TarefaRequest("Banho de 5 minutos", "Economize água com um banho rápido.", 15, Tipo.DIARIO));
-        tarefaService.salvar(null, new TarefaRequest("Usar sacola reutilizável", "Leve sua sacola ao fazer compras.", 10, Tipo.DIARIO));
+        tarefaService.salvar(null, new TarefaRequest("Assistir: Vídeo sobre estado de atenção para alagamentos em São Paulo",
+                "Veja como o temporal provocou alagamentos e levou a Defesa Civil a emitir alerta.", 100, Tipo.DIARIO,
+                "https://www.youtube.com/watch?v=W4-RjJW0Ci8", TipoConteudo.VIDEO, 120));
+        tarefaService.salvar(null, new TarefaRequest("Ler: Alerta de climatologista sobre o Super El Niño",
+                "Entenda por que o Super El Niño pode ser o primeiro de uma série de eventos extremos.", 150, Tipo.DIARIO,
+                "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-11/super-el-nino-e-o-primeiro-de-uma-serie-alerta-climatologista",
+                TipoConteudo.ARTIGO, 180));
 
         recompensaService.salvar(null, new RecompensaRequest("Muda de árvore nativa", "Muda de espécie nativa da região.", 300, 14));
         recompensaService.salvar(null, new RecompensaRequest("Copo reutilizável", "Copo de fibra de bambu.", 600, 8));
