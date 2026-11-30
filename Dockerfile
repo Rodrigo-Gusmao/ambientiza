@@ -1,20 +1,21 @@
-# Build stage
-FROM maven:3.9-eclipse-temurin-21 AS build
+# Build stage com Java 25
+FROM openjdk:25-ea-jdk-slim AS build
 WORKDIR /app
 
-# Copia arquivos do Maven e pom para cache de dependências
+# Copia arquivos do Maven Wrapper e pom.xml
 COPY pom.xml ./
 COPY .mvn .mvn
 COPY mvnw ./
 RUN chmod +x mvnw || true
-RUN mvn dependency:go-offline -B || ./mvnw dependency:go-offline -B || true
 
-# Copia o código-fonte e compila gerando o JAR
+# Baixa dependencias e compila o projeto usando o Maven Wrapper com Java 25
+RUN ./mvnw dependency:go-offline -B || true
+
 COPY src ./src
-RUN mvn clean package -DskipTests || ./mvnw clean package -DskipTests
+RUN ./mvnw clean package -DskipTests
 
-# Run stage
-FROM eclipse-temurin:21-jre-jammy
+# Run stage com JRE/JDK 25
+FROM openjdk:25-ea-slim
 WORKDIR /app
 
 # Copia o jar gerado na etapa de build
