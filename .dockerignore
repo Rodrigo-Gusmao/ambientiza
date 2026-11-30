@@ -1,0 +1,10 @@
+target/
+.git/
+.mvn/wrapper/maven-wrapper.jar
+*.iml
+.idea/
+.vscode/
+config/
+README.md
+schema.sql
+Relatório_A3.docx
