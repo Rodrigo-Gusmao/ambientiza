@@ -33,4 +33,4 @@ build/
 .vscode/
 
 ### Configuracao local com segredos (chave do Gemini) ###
-config/
+/config/
